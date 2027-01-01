@@ -529,3 +529,8 @@ the role and moves on. Note what happened in `LESSONS.md` or `portals/`.
 ---
 
 Questions, ideas or fixes are welcome as issues or pull requests.
+
+## Licence
+
+The changes in this version are under the MIT licence, see [LICENSE](LICENSE). The original kit by
+[swarajsonawane4](https://github.com/swarajsonawane4/job-search-kit) has no licence and is not covered.
