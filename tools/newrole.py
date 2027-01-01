@@ -42,7 +42,7 @@ left_for_you: []          # what you still do in that tab before pressing Submit
 submitted: false
 jd: jds/{rid}.md          # SAVE THE POSTING. Keyword scoring against a remembered
                           # requirement list is unverifiable; apply.py fails on it.
-required_documents: [enrollment]   # add transcript when the posting asks for one
+required_documents: []    # what the posting asks for: degree, transcript, references, enrollment
 blockers: []
 flags: []
 must_have: []             # terms lifted from the posting's requirements section
@@ -74,14 +74,14 @@ def main():
 
     # The track's first-line "% BASE TRACK" note belongs to the track, not to this
     # copy; replace it with where the copy came from.
-    body = open(src).read()
+    body = open(src, encoding="utf-8").read()
     first, _, rest = body.partition("\n")
     if first.startswith("% BASE TRACK"):
         body = rest
-    open(tex, "w").write(f"% Tailored for: {rid}  (started from tracks/{track}.tex)\n" + body)
+    open(tex, "w", encoding="utf-8").write(f"% Tailored for: {rid}  (started from tracks/{track}.tex)\n" + body)
 
     # JSON strings are valid YAML, so names with colons or quotes cannot break the file
-    open(yml, "w").write(STUB.format(company=json.dumps(company, ensure_ascii=False),
+    open(yml, "w", encoding="utf-8").write(STUB.format(company=json.dumps(company, ensure_ascii=False),
                                      role=json.dumps(role, ensure_ascii=False),
                                      track=track, rid=rid))
 

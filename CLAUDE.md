@@ -90,3 +90,18 @@ does all of this itself as its first phase.
 | `portals/` | Quirks of Workday, SuccessFactors, Personio, and how to drive forms cheaply |
 | `referrals/README.md` | The five-stage outreach method and who to reach |
 | `tools/` | `newrole.py`, `apply.py`, `fit_one_page.py`, `state.py`, `referral.py` |
+
+## NO LINKEDIN
+
+This overrides every other instruction in this kit. Never open linkedin.com, search it, apply
+through it, message anyone on it, or ask the owner to log in to it. Skip every LinkedIn step in
+setup, /hunt and /interview. Ignore LinkedIn job-alert emails. If a job is only on LinkedIn,
+drop it. To use LinkedIn again, the owner removes this section and edits `run.yaml`.
+
+## Graduates and Windows
+
+- For a graduate, save the degree certificate as `docs/Degree_Certificate.pdf` and work references
+  (Arbeitszeugnisse, one PDF) as `docs/Work_References.pdf`. An enrollment certificate is not
+  needed. In `required_documents` list only what the posting asks for.
+- On Windows, `EASY_SETUP.bat` replaces `setup.sh`.
+- When `state.py` lists a role under FOLLOW UP, offer to draft a short follow-up email.

@@ -23,6 +23,18 @@ It was built for students and early-career applicants in Germany (Werkstudent, i
 Masterarbeit), but nothing in it is tied to one country or one field. See
 [Adapting it to you](#adapting-it-to-you).
 
+## What is different in this version
+
+Based on [swarajsonawane4/job-search-kit](https://github.com/swarajsonawane4/job-search-kit).
+Where the text below disagrees with this list, this list is right.
+
+- **Windows setup:** double-click `EASY_SETUP.bat`. After that, start with `START.bat`.
+- **LinkedIn is off:** no searching, no applying, no messages. See "NO LINKEDIN" in `CLAUDE.md`.
+- **Made for graduates:** searches full-time, junior and trainee roles. No enrollment certificate
+  by default; the document check also knows `degree` and `references`.
+- **Follow-up reminder:** `state.py` lists applications with no reply after 14 days.
+- **Umlauts on Windows:** the tools read and write every text file as UTF-8.
+
 ---
 
 ## Contents

@@ -11,13 +11,13 @@ search:
     - '(<your domain terms>) AND (KI OR AI OR "machine learning" OR ML) AND (Werkstudent OR Praktikum OR intern OR "working student" OR Masterarbeit)'
   locations: [Germany]            # cities, a country, or remote
   posted_within_days: 3
-  role_types: [working student, internship, thesis]   # only what you can actually take
+  role_types: [full-time, junior, trainee]   # only what you can actually take
   # Where leads come from. Remove a source to skip it:
   #   linkedin  - LinkedIn Jobs, in your logged-in Chrome
   #   indeed    - the Indeed connector, or indeed.com in Chrome
   #   watchlist - the employers' career pages in search.watchlist below
   #   alerts    - job-alert emails in your Gmail (StepStone, Xing, LinkedIn, Indeed)
-  sources: [linkedin, indeed, watchlist, alerts]
+  sources: [indeed, watchlist, alerts]   # linkedin is off in this version
   # Employers whose career boards are checked on every run: a name, and the page that
   # lists their open roles or the board name of a public feed (Greenhouse, Lever,
   # Ashby, Personio). Add one when a role there looked good; remove one after a
@@ -37,9 +37,9 @@ linkedin:
   # limit notice, /hunt stops all LinkedIn actions for that run.
   account: free           # free | premium. Free: notes up to 200 characters, and only
                           # a few personalised notes a month; Premium: 300 characters.
-  outreach: type          # type: Claude types each message, you press Send (default, safest)
+  outreach: off           # type: Claude types each message, you press Send
                           # send: Claude sends requests and messages from your Chrome
-                          # off:  no outreach at all
+                          # off:  no outreach at all (default in this version)
   max_invites_per_run: 10
   max_messages_per_run: 15
   max_profile_views_per_run: 40

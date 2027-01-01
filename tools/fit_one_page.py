@@ -81,7 +81,7 @@ def body_text(lines):
 
 def fit(rid):
     tex_path = f"{ROOT}/roles/{rid}.tex"
-    meta = yaml.safe_load(open(f"{ROOT}/roles/{rid}.yaml"))
+    meta = yaml.safe_load(open(f"{ROOT}/roles/{rid}.yaml", encoding="utf-8"))
     if meta.get("dropped") or meta.get("blockers"):
         return None
 
@@ -99,7 +99,7 @@ def fit(rid):
     removed = []
 
     while pages != 1:
-        lines = open(tex_path).read().split("\n")
+        lines = open(tex_path, encoding="utf-8").read().split("\n")
         idxs = [i for i, l in enumerate(lines)
                 if SKILL_RE.match(l) and "Languages: " not in l]
         if not idxs:
@@ -137,7 +137,7 @@ def fit(rid):
                 if not placed:
                     continue
 
-            open(tex_path, "w").write("\n".join(trial))
+            open(tex_path, "w", encoding="utf-8").write("\n".join(trial))
             removed.append(candidate)
             dropped_this_round = True
             break

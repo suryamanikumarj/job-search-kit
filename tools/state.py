@@ -25,12 +25,13 @@ ACCOUNTS = f"{ROOT}/portals/accounts.csv"
 # a password in a plain file in this folder ends up in every zip, sync and transcript.
 SECRET_COLUMN = re.compile(r"pass|pwd|secret|token|otp|2fa|pin$", re.IGNORECASE)
 PROFILE = f"{ROOT}/profile/master-profile.yaml"
+FOLLOW_UP_DAYS = 14                # no answer after this long: list the role for a follow-up
 
 
 def enrollment_valid_until():
     """enrollment_valid_until from the profile, or None. The tracker counts down to it."""
     try:
-        v = (yaml.safe_load(open(PROFILE)) or {}).get("enrollment_valid_until")
+        v = (yaml.safe_load(open(PROFILE, encoding="utf-8")) or {}).get("enrollment_valid_until")
     except (OSError, yaml.YAMLError):
         return None
     if isinstance(v, datetime):
@@ -41,6 +42,19 @@ def enrollment_valid_until():
         return date.fromisoformat(str(v).strip())
     except ValueError:
         return None
+
+
+def days_waiting(role, today=None):
+    """Days since the role was submitted, or None when no readable date was recorded."""
+    v = role.get("submitted")
+    if isinstance(v, datetime):
+        v = v.date()
+    elif not isinstance(v, date):
+        try:
+            v = date.fromisoformat(str(v).strip()[:10])
+        except ValueError:
+            return None
+    return ((today or date.today()) - v).days
 
 
 def short(text, n=110):
@@ -56,7 +70,7 @@ def load_roles():
         if not f.endswith(".yaml"):
             continue
         try:
-            d = yaml.safe_load(open(f"{ROLES}/{f}")) or {}
+            d = yaml.safe_load(open(f"{ROLES}/{f}", encoding="utf-8")) or {}
         except yaml.YAMLError as e:
             print(f"  !! {f} does not parse: {e}")
             continue
@@ -88,7 +102,7 @@ def bucket(r):
 def check_accounts():
     """Warn loudly if portals/accounts.csv has grown a column for secrets."""
     try:
-        with open(ACCOUNTS, newline="") as f:
+        with open(ACCOUNTS, newline="", encoding="utf-8") as f:
             header = next(csv.reader(f), [])
     except OSError:
         return
@@ -140,6 +154,14 @@ def main():
     section("filled", "FILLED IN CHROME, WAITING FOR YOUR SUBMIT",
             "tab left open; finish what is listed, press Submit, then say: submitted <role_id>")
     section("live", "AWAITING A REPLY")
+    due = [(days_waiting(r), r) for r in by.get("live", [])]
+    due = sorted(((d, r) for d, r in due if d is not None and d >= FOLLOW_UP_DAYS),
+                 key=lambda x: -x[0])
+    if due:
+        print(f"  FOLLOW UP (no reply after {FOLLOW_UP_DAYS} days; Claude drafts the email, you send it)")
+        for d, r in due:
+            print(f"    {r['_id']:<20} {short(r.get('company'), 34):<36} {d} days")
+        print()
     section("ready", "READY AND NOT SENT", "passed every gate; re-verify the posting is alive before sending")
     section("on_hold", "ON HOLD — your call")
     section("blocked", "BLOCKED")
@@ -154,7 +176,7 @@ def main():
 
     # Outreach
     try:
-        cs = (yaml.safe_load(open(CONTACTS)) or {}).get("contacts", [])
+        cs = (yaml.safe_load(open(CONTACTS, encoding="utf-8")) or {}).get("contacts", [])
     except (OSError, yaml.YAMLError):
         cs = []
     if cs:

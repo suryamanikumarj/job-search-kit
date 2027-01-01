@@ -44,3 +44,6 @@ __pycache__/
 *.aux
 *.log
 *.synctex.gz
+
+# Made by EASY_SETUP.bat
+START.bat

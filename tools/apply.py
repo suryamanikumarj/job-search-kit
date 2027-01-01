@@ -53,6 +53,8 @@ ROLE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
 DOC_STORE = {
     "transcript": "Transcript_of_Records.pdf",
     "enrollment": "Enrollment_Certificate.pdf",
+    "degree": "Degree_Certificate.pdf",
+    "references": "Work_References.pdf",
 }
 
 # Phrases that argue against the candidate. Three rejections inside 72 hours in
@@ -132,7 +134,7 @@ URL = re.compile(r"^(?:https?://)?(?:www\.)?[\w-]+(?:\.[\w-]+)+(?:/\S*)?$", re.I
 
 def tex_body(src):
     """The document body with comments removed: only this part ever renders."""
-    s = open(src).read()
+    s = open(src, encoding="utf-8").read()
     s = s.split(r"\begin{document}")[-1]
     s = s.split(r"\end{document}")[0]
     return re.sub(r"(?<!\\)%.*", "", s)
@@ -250,7 +252,7 @@ def excerpt(text, at, width=64):
 
 def master_experience():
     """Every paid role in the master profile, newest first."""
-    prof = yaml.safe_load(open(f"{ROOT}/profile/master-profile.yaml")) or {}
+    prof = yaml.safe_load(open(f"{ROOT}/profile/master-profile.yaml", encoding="utf-8")) or {}
     return [e for e in (prof.get("experience") or []) if e.get("employer")]
 
 
@@ -508,7 +510,7 @@ def course_aliases():
     course, mapped to its exact titles on the transcript. Kept in the profile, not
     here, so your modules never travel with the shared code."""
     try:
-        prof = yaml.safe_load(open(f"{ROOT}/profile/master-profile.yaml")) or {}
+        prof = yaml.safe_load(open(f"{ROOT}/profile/master-profile.yaml", encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
         return {}
     table = {}
@@ -639,7 +641,7 @@ def stage_uploads(rid, meta, resume_pdf, cover_pdf, docs_ready):
     dest = f"{UPLOAD}/{rid}"
     os.makedirs(f"{dest}/no-links")
 
-    prof = yaml.safe_load(open(f"{ROOT}/profile/master-profile.yaml")) or {}
+    prof = yaml.safe_load(open(f"{ROOT}/profile/master-profile.yaml", encoding="utf-8")) or {}
     person = slug((prof.get("contact") or {}).get("name")) or "Applicant"
     tail = "_".join(p for p in (slug(meta.get("company"), 30), slug(meta.get("role"))) if p)
 
@@ -662,7 +664,7 @@ def stage_uploads(rid, meta, resume_pdf, cover_pdf, docs_ready):
 
 def audit(rid, quiet=False):
     """Build and gate one role. Returns True when it is ready to send."""
-    meta = yaml.safe_load(open(f"{ROOT}/roles/{rid}.yaml"))
+    meta = yaml.safe_load(open(f"{ROOT}/roles/{rid}.yaml", encoding="utf-8"))
 
     if meta.get("rejected"):
         clear_uploads(rid)

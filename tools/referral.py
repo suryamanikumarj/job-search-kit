@@ -46,7 +46,7 @@ PREMATURE_ASK = [r"\brefer(?:ral|ring|ence)?\b", r"put in a good word", r"vouch 
 
 
 def load():
-    data = yaml.safe_load(open(CONTACTS)) or {}
+    data = yaml.safe_load(open(CONTACTS, encoding="utf-8")) or {}
     data.setdefault("contacts", [])
     if data["contacts"] is None:
         data["contacts"] = []
@@ -77,7 +77,7 @@ HEADER = """# Referral outreach tracker. Stages and rules: referrals/README.md
 
 
 def save(data):
-    with open(CONTACTS, "w") as f:
+    with open(CONTACTS, "w", encoding="utf-8") as f:
         f.write(HEADER)
         yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True, width=88)
 
@@ -91,12 +91,12 @@ def get(data, cid):
 
 def role_meta(c):
     p = f"{ROOT}/roles/{c.get('role')}.yaml"
-    return (yaml.safe_load(open(p)) or {}) if os.path.exists(p) else {}
+    return (yaml.safe_load(open(p, encoding="utf-8")) or {}) if os.path.exists(p) else {}
 
 
 def run_config():
     try:
-        return yaml.safe_load(open(RUN_CONFIG)) or {}
+        return yaml.safe_load(open(RUN_CONFIG, encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
         return {}
 
@@ -163,7 +163,7 @@ def submitted(r):
 
 def me():
     """Your pitch, from the outreach block of profile/master-profile.yaml."""
-    prof = yaml.safe_load(open(f"{ROOT}/profile/master-profile.yaml")) or {}
+    prof = yaml.safe_load(open(f"{ROOT}/profile/master-profile.yaml", encoding="utf-8")) or {}
     o = prof.get("outreach") or {}
     missing = [k for k in ("first_name", "school", "one_line", "built") if not o.get(k)]
     if missing:
